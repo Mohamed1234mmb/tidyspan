@@ -12,5 +12,6 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = ["pandas", "numpy"]
 
-[tool.setuptools]
-py-modules = ["tidyspan"]
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tidyspan*"]

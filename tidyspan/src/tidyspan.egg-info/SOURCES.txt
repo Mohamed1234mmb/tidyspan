@@ -1,0 +1,10 @@
+LICENSE
+README.md
+pyproject.toml
+src/tidyspan/__init__.py
+src/tidyspan/tidyspan.py
+src/tidyspan.egg-info/PKG-INFO
+src/tidyspan.egg-info/SOURCES.txt
+src/tidyspan.egg-info/dependency_links.txt
+src/tidyspan.egg-info/requires.txt
+src/tidyspan.egg-info/top_level.txt
