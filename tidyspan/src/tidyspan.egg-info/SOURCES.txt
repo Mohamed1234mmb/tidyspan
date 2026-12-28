@@ -2,6 +2,7 @@ LICENSE
 README.md
 pyproject.toml
 src/tidyspan/__init__.py
+src/tidyspan/py.typed
 src/tidyspan/tidyspan.py
 src/tidyspan.egg-info/PKG-INFO
 src/tidyspan.egg-info/SOURCES.txt

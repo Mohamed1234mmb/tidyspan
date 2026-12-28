@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: tidyspan
-Version: 0.1.2
+Version: 0.1.4
 Summary: Merge overlapping intervals and compute spans
 License-Expression: MIT
 Requires-Python: >=3.8
