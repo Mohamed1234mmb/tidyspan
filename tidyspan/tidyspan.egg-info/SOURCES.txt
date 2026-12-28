@@ -1,0 +1,8 @@
+LICENSE
+README.md
+pyproject.toml
+tidyspan.egg-info/PKG-INFO
+tidyspan.egg-info/SOURCES.txt
+tidyspan.egg-info/dependency_links.txt
+tidyspan.egg-info/requires.txt
+tidyspan.egg-info/top_level.txt
