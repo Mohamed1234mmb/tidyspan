@@ -131,7 +131,7 @@ similarity = jac(pairs[:midpoint], pairs[midpoint:], decimals=6)
 
 - `intersect_adjacent(starts, ends)`: Evaluates adjacent intervals and returns a DataFrame with `start`, `end`, and `valid`.
 
-- `jac(l, m, decimals=None)`: Computes Jaccard similarity between two interval collections.
+- `jac(person_a, person_b, decimals=3)` takes two separate interval lists as positional arguments, not a single `(group_a, group_b)` tuple — for example: `jac([(1, 5)], [(3, 8)], decimals=3)` returns `0.286`.
 
 ## Edge cases
 
