@@ -3,12 +3,13 @@
 Jaccard index — the similarity ratio between two sets of intervals, measuring how much they overlap relative to their combined span.
 
 Two people went to the supermarket on the same day, each staying during different windows depending on what they wanted to grab:
+
 - Person A was inside from 1 to 5.
 - Person B was inside from 3 to 8.
 
 `jac` measures how much of their time overlapped relative to the total span both of them spent inside the supermarket:
 - Shared time: 3 to 5 (2 hours).
-- Total span from earliest entry to latest exit: 1 to 8 (7 hours).
+- Combined merged span: 1 to 8 (7 hours).
 - Ratio: `2 / 7` ≈ `0.2857`.
 
 ```python
@@ -124,7 +125,6 @@ rounded = tidyspan.jac(person_a, person_b, decimals=3)
 
 print("exact:", exact)
 print("rounded:", rounded)
-
 ```
 
 ### Output
@@ -137,8 +137,5 @@ rounded: 0.5
 ### What happened here
 
 - Both visit lists were passed separately as `person_a` and `person_b`.
-
-- `jac` merged each person's intervals and divided total overlap length by total union length.
-
+- `jac` merged each person's intervals and divided total overlap length (`3.0`) by total union length (`6.0`).
 - `exact` returned the full ratio, and `rounded` trimmed it to three decimal places.
-```

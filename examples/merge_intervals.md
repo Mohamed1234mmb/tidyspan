@@ -33,13 +33,9 @@ print(with_gaps)
 ```
 
 > **Empty space in the line:** There is open floor between **3 and 5**, and again between **7 and 10**. Because the students are not standing shoulder-to-shoulder, each group stays on its own row.
-
+>
 > **Quick difference (1 vs 2):**
->
-
 > - **#1 (Touching):** Students line up edge-to-edge (`4` meets `4`, `6` meets `6`) -> one merged line `[1., 9.]`.
->
-
 > - **#2 (Gaps):** Open space splits the line (`3` to `5`, `7` to `10`) -> each group stays separate.
 
 ### 3. Decimals and inverted ranges
@@ -70,6 +66,37 @@ print(broken_res)
 ```
 
 No errors, no crashes—it just returns an empty list.
+
+---
+
+## Chained touching ranges, span, and zero-length intervals
+
+```python
+import tidyspan
+
+chain = tidyspan.merge_intervals([(1, 4), (4, 6), (6, 8)])
+spans = tidyspan.interval_spans([(1, 4), (4, 6), (6, 8)])
+zero_len = tidyspan.merge_intervals([(4, 4)])
+
+print("merged:", chain)
+print("spans:", spans)
+print("zero_len:", zero_len)
+```
+
+```text
+merged:
+[[1. 8.]]
+
+spans:
+[[1. 8. 7.]]
+
+zero_len:
+[[4. 4.]]
+```
+
+- **Chained touching:** `(1, 4)`, `(4, 6)`, and `(6, 8)` collapse into `[[1., 8.]]`.
+- **Span alongside bounds:** `[[1., 8., 7.]]` shows start `1.`, end `8.`, and length `7.` (`8 - 1`).
+- **Zero-length note:** `(4, 4)` stays as a zero-width point on its own when passed alone, or gets absorbed if it falls inside an already merged range.
 
 ---
 
@@ -108,13 +135,12 @@ print(merged)
 ### What happened here
 
 - **Duplicates and overlaps:** `(1, 5)`, `(1, 5)`, and `(2, 8)` all combine into `[1., 8.]`.
-
 - **Bad data and `None`:** Rows with `None`, `"null"`, or `"bad"` are safely dropped without breaking the code.
 
 - **Inverted ranges:** `(15, 12)` and `(12, 5)` are flipped and merged normally instead of raising an error.
 
-- **Single points:** `(8, 8)` is already co
-vered by `[1., 8.]`, so it disappears inside it.
+- **Single points:** `(8, 8)` is already covered by `[1., 8.]`, so it disappears inside it.
+
 - **Touching ranges:** `(50, 60)` and `(60, 70)` meet at 60 and join into `[50., 70.]`.
 
 - **Sorting:** Everything comes out sorted from smallest to largest, even though `(100, 200)` appeared before `(50, 60)`.
