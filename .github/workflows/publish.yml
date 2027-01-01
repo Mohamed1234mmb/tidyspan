@@ -1,16 +1,42 @@
-name: Publish tidyspan
+﻿name: Publish tidyspan v0.2.0
+
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 0.2.0)"
+        required: true
+        default: "0.2.0"
+        type: string
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
-      - run: python -m pip install --upgrade build
-      - run: python -m build
-      - uses: pypa/gh-action-pypi-publish@release/v1
+          python-version: "3.12"
+
+      - name: Verify version in pyproject.toml
+        run: |
+          python -c '
+          import tomllib
+          from pathlib import Path
+          data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          actual = data["project"]["version"]
+          expected = "${{ inputs.version }}"
+          assert actual == expected, f"Version mismatch: {actual} != {expected}"
+          '
+
+      - name: Install build tools
+        run: python -m pip install --upgrade build
+
+      - name: Build package
+        run: python -m build
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
