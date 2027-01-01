@@ -2,6 +2,27 @@
   "python-envs.defaultEnvManager": "ms-python.python:system",
   "python.defaultInterpreterPath": "C:\\Users\\Mohamed Medhat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
   "python.analysis.extraPaths": [
+    "${workspaceFolder}\\src",
     "C:\\Users\\Mohamed Medhat\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages"
-  ]
+  ],
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/*.egg-info": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/tidyspan": true
+  },
+  "search.exclude": {
+    "**/__pycache__": true,
+    "**/*.egg-info": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/tidyspan": true,
+    "**/NYC.csv": true
+  }
 }
