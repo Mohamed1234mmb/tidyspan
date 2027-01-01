@@ -36,7 +36,7 @@ out["span"] = out["end"] - out["start"]
 pip install tidyspan
 
 # Directly from GitHub
-pip install git+[https://github.com/Mohamed1234mmb/tidyspan.git]
+pip install git+https://github.com/Mohamed1234mmb/tidyspan.git
 
 # Local editable install (after cloning)
 pip install -e .
@@ -80,9 +80,9 @@ from tidyspan.set.union import union_intervals
 
 frame = pd.read_csv("NYC.csv", usecols=["pickup_datetime", "dropoff_datetime"])
 
-starts = pd.to_datetime(frame["pickup_datetime"]).astype("int64").to_numpy()
+starts = pd.to_datetime(frame["pickup_datetime"]).dt.as_unit("ns").to_numpy(dtype="int64")
 
-ends = pd.to_datetime(frame["dropoff_datetime"]).astype("int64").to_numpy()
+ends = pd.to_datetime(frame["dropoff_datetime"]).dt.as_unit("ns").to_numpy(dtype="int64")
 
 pairs = list(zip(starts, ends))
 
@@ -92,7 +92,7 @@ adjacent = intersect_adjacent(starts, ends)
 
 midpoint = len(pairs) // 2
 
-similarity = jac((pairs[:midpoint], pairs[midpoint:]), decimals=6)
+similarity = jac(pairs[:midpoint], pairs[midpoint:], decimals=6)
 ```
 
 ## Examples
