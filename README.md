@@ -6,7 +6,7 @@ Merge overlapping or touching numeric intervals and compute `start`, `end`, and 
 
 I made this library to save time. I got tired of writing long code just to join time ranges that overlap and find their start, end, and length, so I put it all in one easy tool to make things simpler for everyone and save you the trouble. I know it's only a small thing, and because I'm going through tough times, I want to make my family happy and achieve my dream for them.
 
-Full story: [STORY.md](./STORY.md)
+Full story: [STORY.md](https://github.com/Mohamed1234mmb/tidyspan/blob/main/STORY.md)
 
 ## Before `tidyspan`
 
@@ -97,27 +97,25 @@ similarity = jac(pairs[:midpoint], pairs[midpoint:], decimals=6)
 
 ## Examples
 
-- [Import styles and usage guide](./examples/import/demo.md)
+- [Import styles and usage guide](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/import/demo.md)
 
-- [Decimal ordered pairs](./examples/dec_ordered_pairs.md)
+- [Decimal ordered pairs](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/dec_ordered_pairs.md)
 
-- [Decimal pairs with DataFrames](./examples/dec_ordered_pairs_df.md)
+- [Decimal pairs with DataFrames](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/dec_ordered_pairs_df.md)
 
-- [Union and spans](./examples/union_intervals.md)
+- [Merge and touching intervals](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/merge_intervals.md)
 
-- [Merge and touching intervals](./examples/merge_intervals.md)
+- [Dirty data, nulls, and inverted ranges](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/dirty_data.md)
 
-- [Dirty data, nulls, and inverted ranges](./examples/dirty_data.md)
+- [CSV loading with `from_csv`](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/from_csv.md)
 
-- [CSV loading with `from_csv`](./examples/from_csv.md)
+- [CSV processing with `process_csv_intervals`](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/process_csv_intervals.md)
 
-- [CSV processing with `process_csv_intervals`](./examples/process_csv_intervals.md)
+- [Union intervals](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/union_intervals.md)
 
-- [Union intervals](./examples/union_intervals.md)
+- [Intersection and adjacent checks](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/intersection.md)
 
-- [Intersection and adjacent checks](./examples/intersection.md)
-
-- [Jaccard similarity (`jac`)](./examples/jac.md)
+- [Jaccard similarity (`jac`)](https://github.com/Mohamed1234mmb/tidyspan/blob/main/examples/jac.md)
 
 ## API
 
@@ -133,7 +131,7 @@ similarity = jac(pairs[:midpoint], pairs[midpoint:], decimals=6)
 
 - `intersect_adjacent(starts, ends)`: Evaluates adjacent intervals and returns a DataFrame with `start`, `end`, and `valid`.
 
-- `jac((group_a, group_b), decimals=None)`: Computes Jaccard similarity between two interval collections.
+- `jac(l, m, decimals=None)`: Computes Jaccard similarity between two interval collections.
 
 ## Edge cases
 
@@ -154,3 +152,17 @@ similarity = jac(pairs[:midpoint], pairs[midpoint:], decimals=6)
 ## License
 
 MIT
+
+[STORY.md]: https://github.com/Mohamed1234mmb/tidyspan/blob/main/STORY.md
+
+[CONTRIBUTING.md]: https://github.com/Mohamed1234mmb/tidyspan/blob/main/CONTRIBUTING.md
+
+[LICENSE]: https://github.com/Mohamed1234mmb/tidyspan/blob/main/LICENSE
+
+[examples]: https://github.com/Mohamed1234mmb/tidyspan/tree/main/examples
+
+[nyc_numeric.csv]: https://github.com/Mohamed1234mmb/tidyspan/blob/main/nyc_numeric.csv
+
+[study_blocks.csv]: https://github.com/Mohamed1234mmb/tidyspan/blob/main/study_blocks.csv
+
+[test_tidyspan.py]: https://github.com/Mohamed1234mmb/tidyspan/blob/main/test_tidyspan.py

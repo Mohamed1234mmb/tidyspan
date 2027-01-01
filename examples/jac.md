@@ -136,7 +136,7 @@ rounded: 0.5
 
 ### What happened here
 
-- Both visit lists were passed together as one pair `(person_a, person_b)`.
+- Both visit lists were passed separately as `person_a` and `person_b`.
 
 - `jac` merged each person's intervals and divided total overlap length by total union length.
 
