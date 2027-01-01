@@ -15,14 +15,14 @@
     "**/*.egg-info": true,
     "**/dist": true,
     "**/build": true,
-    "**/tidyspan": true
+    "/tidyspan": true
   },
   "search.exclude": {
     "**/__pycache__": true,
     "**/*.egg-info": true,
     "**/dist": true,
     "**/build": true,
-    "**/tidyspan": true,
+    "/tidyspan": true,
     "**/NYC.csv": true
   }
 }
