@@ -3,6 +3,8 @@ import io
 import numpy as np
 import pandas as pd
 from .set.union import union_intervals
+from collections.abc import Sequence
+from typing import Literal
 
 MULTIPLE = 2
 CALL_OUT_THE_FIRST_COLUMN=0
@@ -60,7 +62,11 @@ def interval_spans(values):
 
 
 def process_csv_intervals(
-    file_path_csv, start_col=0, end_col=1, header="infer", show_columns=False
+    file_path_csv,
+    start_col=0,
+    end_col=1,
+    header: int | Sequence[int] | Literal["infer"] | None = "infer",
+    show_columns=False,
 ):
     if isinstance(file_path_csv, str) and os.path.exists(file_path_csv):
         df = pd.read_csv(file_path_csv, header=header)
@@ -73,20 +79,18 @@ def process_csv_intervals(
     start_vals = df.iloc[:, start_col] if isinstance(start_col, int) else df[start_col]
     end_vals = df.iloc[:, end_col] if isinstance(end_col, int) else df[end_col]
 
-    return np.column_stack([
-        pd.to_numeric(start_vals, errors="coerce").to_numpy(dtype=float),
-        pd.to_numeric(end_vals, errors="coerce").to_numpy(dtype=float),
-    ])
+    s = np.asarray(start_vals, dtype=object)
+    e = np.asarray(end_vals, dtype=object)
+    return check_to_intervals(np.column_stack([s, e]))
 
 
 def from_csv(
-    build, start_col=0, end_col=1, header="infer", show_columns=False
+    build, start_col=0, end_col=1, show_columns=False
 ):
     raw_pairs = process_csv_intervals(
         build,
         start_col=start_col,
         end_col=end_col,
-        header=header,
         show_columns=show_columns,
     )
     span_rows = interval_spans(raw_pairs)
