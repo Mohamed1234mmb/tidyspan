@@ -1,5 +1,7 @@
 # tidyspan
 
+![tidyspan light](https://raw.githubusercontent.com/Mohamed1234mmb/tidyspan/main/assets/logo-light.png)
+
 Merge overlapping or touching numeric intervals and compute `start`, `end`, and `span` without rewriting Pandas loops.
 
 ## Why?
@@ -145,7 +147,7 @@ similarity = jac(pairs[:midpoint], pairs[midpoint:], decimals=6)
 
 - `from_csv` expects a `str` path rather than `pathlib.Path` in its current implementation.
 
-- `jac` expects a single 2-element tuple `(group_a, group_b)`, not separate positional arguments.
+`jac(person_a, person_b, decimals=3)` takes two separate interval lists as positional arguments, not a single `(group_a, group_b)` tuple
 
 - `intersect_adjacent` may return fewer rows than `n - 1` after internal filtering.
 

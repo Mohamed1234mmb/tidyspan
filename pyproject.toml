@@ -4,13 +4,55 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tidyspan"
-version = "0.2.3"
-description = "Merge overlapping intervals, compute spans, and run set operations"
+version = "0.2.4"
+description = "Merge overlapping intervals, compute spans, and run set operations on pandas/numpy data"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["pandas>=2.0", "numpy>=1.24"]
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+]
+authors = [
+    { name = "Mohamed Medhat", email = "mohamed12455nn@gmail.com" },
+]
+keywords = [
+    "intervals",
+    "spans",
+    "ranges",
+    "set-operations",
+    "pandas",
+    "numpy",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Mohamed1234mmb/tidyspan"
+Repository = "https://github.com/Mohamed1234mmb/tidyspan"
+Issues = "https://github.com/Mohamed1234mmb/tidyspan/issues"
+Documentation = "https://github.com/Mohamed1234mmb/tidyspan#readme"
+Story = "https://github.com/Mohamed1234mmb/tidyspan/blob/main/STORY.md"
+Example = "https://github.com/Mohamed1234mmb/tidyspan/tree/main/examples"
+License = "https://github.com/Mohamed1234mmb/tidyspan/blob/main/LICENSE"
+Contributing = "https://github.com/Mohamed1234mmb/tidyspan/blob/main/CONTRIBUTING.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
